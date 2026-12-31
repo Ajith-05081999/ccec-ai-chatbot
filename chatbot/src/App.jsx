@@ -15,13 +15,8 @@ const FALLBACK =
 
 const WELCOME =
   "Hello! I'm your CCEC AI Technical Assistant. How can I help you today?";
-
 const CHANGE_DELIVERY_ESCALATION =
   "Please raise a form on my help regarding this issue under CMS";
-
-// ---------------------
-// KNOWLEDGE BASE
-// ---------------------
 
 const knowledgeBase = {
   changeDelivery: {
@@ -40,7 +35,6 @@ The relevant team will be able to investigate the issue and provide the necessar
 
 Should you require any further assistance, please do not hesitate to contact us.`,
   },
-
   recruitment: {
     title: "RTW / Recruitment Hub",
     answer: `We have reviewed your query regarding the issue.
@@ -59,7 +53,6 @@ Contact online recruitment team.
 
 Email: Resourcing.team@tesco.com`,
   },
-
   clickLearn: {
     title: "Click & Learn / Learning at Tesco",
     answer: `The Click & Learn / Learning at Tesco Platform is supported directly by the Learning & Capability team so they are best placed to deal with any training queries and transaction requests.
@@ -82,7 +75,6 @@ For ROI Colleagues:
 For Tesco Bank Colleagues:
 - Learning at Tesco Bank: Introduction`,
   },
-
   riskproof: {
     title: "Riskproof",
     answer: `We understand that you have an issue with Riskproof.
@@ -98,7 +90,6 @@ Channels Audit > Appeal
 Reference:
 https://www.ourtesco.com/help/articles/13586534846354`,
   },
-
   qchat: {
     title: "Q Chat / Communication Centre",
     answer: `For any issues with Q Chat, please raise the appropriate form on Tesco Help to get the issue resolved.
@@ -107,38 +98,24 @@ Follow this path:
 
 My Help > Request Help > Request or Update Something > Software and Apps > Communication Center/Q Chat`,
   },
-
   oneLogin: {
     title: "One Login / MFA / Account Recovery",
     answer: `Any issues related to One Login must follow the store procedure, as we do not have access to check, assist, or provide access.
 
 Please enter the colleague's EMP ID in the Account Management and Recovery application, prefixing it with IE, and create an account or reset the password.
 
-Solution:
-
-New/Existing users can create or reset their recovery PIN directly. This takes less than 60 seconds.
+New or existing users can create or reset their recovery PIN directly. This takes less than 60 seconds.
 
 Change your password or MFA factor anytime:
 
 https://www.ourtesco.com/help/account
 
-Please refer to the My Help article for further assistance.
-
-Note:
-
-You can change your password or MFA sign-in factor anytime.
-
 If you've forgotten your password and cannot receive MFA sign-in codes, use your account recovery PIN in ASR.
 
 If setting or resetting the password is not working, advise the store to submit the "Form escalation and access queries" form on Communication Centre under "Access & Account Management".
 
-We understand the store's frustration. However, apologies, we do not have access to check this from our end as it is a colleague account-related issue.
-
-Please check the My Help self-help article for the latest support guidance.
-
 If all steps have been completed and the issue remains unresolved, contact the store manager to escalate the issue to the Access Management team or raise ATC.`,
   },
-
   addChangeSystem: {
     title: "Add Change - System Error",
     answer: `As per your update, the add change has been completed from your end. We have verified the same in the system.
@@ -147,17 +124,16 @@ Could you please proceed with declaring the Main Safe using the physical cash am
 
 Please note that this may be reflected as a compensating difference, with the Main Safe showing an overage and the till showing a shortage.`,
   },
-
   addChangeStore: {
     title: "Add Change - Store Error",
-    answer: `Requesting you to declare the Main Safe with the physical amount and accept the difference, as the till has not communicated the add change amount to CMS.`,
+    answer:
+      "Requesting you to declare the Main Safe with the physical amount and accept the difference, as the till has not communicated the add change amount to CMS.",
   },
-
   argus: {
     title: "Argus Biometric",
-    answer: `For issues related to Argus biometric devices, please contact the Maintenance team for further assistance.`,
+    answer:
+      "For issues related to Argus biometric devices, please contact the Maintenance team for further assistance.",
   },
-
   traka: {
     title: "Traka Biometric",
     answer: `For issues related to Traka biometric devices, please send an email to:
@@ -165,10 +141,6 @@ Please note that this may be reflected as a compensating difference, with the Ma
 biometrics@tesco.com`,
   },
 };
-
-// ---------------------
-// TEXT NORMALIZATION
-// ---------------------
 
 function normalize(text) {
   return text
@@ -180,262 +152,22 @@ function normalize(text) {
 }
 
 function containsAny(text, phrases) {
-  return phrases.some((phrase) =>
-    text.includes(normalize(phrase))
-  );
+  return phrases.some((phrase) => text.includes(normalize(phrase)));
 }
 
-function hasWord(text, word) {
-  return text.split(" ").includes(word);
-}
-
-// ---------------------
-// RESPONSE HELPERS
-// ---------------------
-
-function createResponse(
-  text,
-  source = null,
-  nextStep = null,
-  topic = null
-) {
+function createResponse(text, source = null, nextStep = null, topic = null) {
   return { text, source, nextStep, topic };
 }
 
 function answerFromKB(key) {
   const item = knowledgeBase[key];
-
-  return createResponse(
-    item.answer,
-    item.title,
-    null,
-    key
-  );
+  return createResponse(item.answer, item.title, null, key);
 }
-
-// ---------------------
-// INTENT DEFINITIONS
-// ---------------------
-
-const intents = [
-  {
-    name: "changeDelivery",
-    phrases: [
-      "change run",
-      "change delivery",
-      "changerun",
-      "change confirmed twice",
-      "delivery confirmed twice",
-      "wrong change confirmation",
-      "incorrect change confirmation",
-      "confirmed change wrongly",
-      "change run issue",
-      "change run problem",
-      "change delivery error",
-      "change run failed",
-      "change run difference",
-      "change delivery mistake",
-    ],
-    keywords: [
-      "changerun",
-      "delivery",
-    ],
-  },
-
-  {
-    name: "recruitment",
-    phrases: [
-      "rtw",
-      "recruitment hub",
-      "recruitment portal",
-      "recruitment system",
-      "hiring portal",
-      "right to work",
-      "recruitment access",
-      "recruitment not working",
-      "unable to access recruitment",
-    ],
-    keywords: [
-      "recruitment",
-      "rtw",
-    ],
-  },
-
-  {
-    name: "clickLearn",
-    phrases: [
-      "click and learn",
-      "click learn",
-      "click n learn",
-      "learning at tesco",
-      "learning platform",
-      "e learning",
-      "training portal",
-      "training platform",
-      "training course issue",
-    ],
-    keywords: [
-      "learning",
-      "training",
-    ],
-  },
-
-  {
-    name: "riskproof",
-    phrases: [
-      "riskproof",
-      "risk proof",
-      "riskproof access",
-      "risk proof issue",
-      "riskproof not working",
-    ],
-    keywords: [
-      "riskproof",
-    ],
-  },
-
-  {
-    name: "qchat",
-    phrases: [
-      "q chat",
-      "qchat",
-      "comm chat",
-      "communication chat",
-      "communication centre",
-      "communication center",
-      "communication chat not working",
-    ],
-    keywords: [
-      "qchat",
-      "commchat",
-    ],
-  },
-
-  {
-    name: "oneLogin",
-    phrases: [
-      "one login",
-      "onelogin",
-      "mfa",
-      "multi factor authentication",
-      "account recovery",
-      "recovery pin",
-      "login verification code",
-      "authentication code",
-      "tesco account",
-      "unable to access tesco account",
-      "forgot password",
-      "reset password",
-      "account setup",
-    ],
-    keywords: [
-      "mfa",
-      "onelogin",
-      "authentication",
-    ],
-  },
-
-  {
-    name: "addChange",
-    phrases: [
-      "add change",
-      "addchange",
-      "adding change",
-      "till difference after change",
-      "change added to till",
-      "till shortage after change",
-      "add change not registered",
-      "add change system error",
-      "add change store error",
-    ],
-    keywords: [
-      "addchange",
-    ],
-  },
-
-  {
-    name: "biometric",
-    phrases: [
-      "biometric",
-      "biometrics",
-      "fingerprint machine",
-      "fingerprint scanner",
-      "fingerprint not working",
-      "argus",
-      "traka",
-    ],
-    keywords: [
-      "biometric",
-      "fingerprint",
-      "argus",
-      "traka",
-    ],
-  },
-];
-
-// ---------------------
-// INTENT DETECTION
-// ---------------------
-
-function detectIntent(question) {
-  const query = normalize(question);
-
-  let bestIntent = null;
-  let highestScore = 0;
-
-  for (const intent of intents) {
-    let score = 0;
-
-    for (const phrase of intent.phrases) {
-      if (query.includes(normalize(phrase))) {
-        score += 5;
-      }
-    }
-
-    for (const keyword of intent.keywords) {
-      if (hasWord(query, keyword)) {
-        score += 2;
-      }
-    }
-
-    if (score > highestScore) {
-      highestScore = score;
-      bestIntent = intent.name;
-    }
-  }
-
-  return highestScore >= 5 ? bestIntent : null;
-}
-
-// ---------------------
-// NEGATIVE FOLLOW-UP
-// ---------------------
-
-function isNotHelpful(query) {
-  return containsAny(query, [
-    "not helpful",
-    "did not work",
-    "didnt work",
-    "doesnt work",
-    "not resolved",
-    "still not working",
-    "no joy",
-    "not fixed",
-    "issue still there",
-    "same issue",
-    "solution not working",
-  ]);
-}
-
-// ---------------------
-// MAIN CHATBOT LOGIC
-// ---------------------
 
 function getAnswer(question, context) {
   const query = normalize(question);
   const { pending, topic } = context;
 
-  // 1. Handle Change Run confirmation
   if (pending === "changeDelivery") {
     if (
       containsAny(query, [
@@ -450,52 +182,42 @@ function getAnswer(question, context) {
     ) {
       return answerFromKB("changeDelivery");
     }
-
-    if (
-      containsAny(query, [
-        "no",
-        "different issue",
-        "not confirmed",
-      ])
-    ) {
+    if (containsAny(query, ["no", "different issue", "not confirmed"])) {
       return createResponse(FALLBACK);
     }
-
     return createResponse(
       "Could you please confirm whether the change delivery was confirmed incorrectly or twice?",
       null,
       "changeDelivery",
-      "changeDelivery"
+      "changeDelivery",
     );
   }
 
-  // 2. Handle unsuccessful troubleshooting
-  if (isNotHelpful(query) && topic) {
-    if (topic === "changeDelivery") {
-      return createResponse(
-        CHANGE_DELIVERY_ESCALATION,
-        null,
-        null,
-        topic
-      );
-    }
-
-    return createResponse(FALLBACK);
+  if (
+    containsAny(query, [
+      "not helpful",
+      "did not work",
+      "didnt work",
+      "doesnt work",
+      "not resolved",
+      "still not working",
+      "no joy",
+      "not fixed",
+      "issue still there",
+      "same issue",
+      "solution not working",
+    ]) &&
+    topic
+  ) {
+    return topic === "changeDelivery"
+      ? createResponse(CHANGE_DELIVERY_ESCALATION, null, null, topic)
+      : createResponse(FALLBACK);
   }
 
-  // 3. Handle Add Change follow-up
   if (pending === "addChange") {
-    if (
-      containsAny(query, [
-        "system error",
-        "system issue",
-        "technical error",
-        "system",
-      ])
-    ) {
+    if (containsAny(query, ["system error", "system issue", "technical error", "system"])) {
       return answerFromKB("addChangeSystem");
     }
-
     if (
       containsAny(query, [
         "store error",
@@ -507,42 +229,26 @@ function getAnswer(question, context) {
     ) {
       return answerFromKB("addChangeStore");
     }
-
     return createResponse(
       "Could you please confirm whether the Add Change issue is due to a System Error or Store Error?",
       null,
       "addChange",
-      "addChange"
+      "addChange",
     );
   }
 
-  // 4. Handle Biometric follow-up
   if (pending === "biometric") {
-    if (containsAny(query, ["argus"])) {
-      return answerFromKB("argus");
-    }
-
-    if (containsAny(query, ["traka"])) {
-      return answerFromKB("traka");
-    }
-
+    if (query.includes("argus")) return answerFromKB("argus");
+    if (query.includes("traka")) return answerFromKB("traka");
     return createResponse(
       "Could you please confirm which biometric system you're experiencing issues with: Argus or Traka?",
       null,
       "biometric",
-      "biometric"
+      "biometric",
     );
   }
 
-  // 5. Detect issue
-  const detectedIntent = detectIntent(question);
-
-  if (!detectedIntent) {
-    return createResponse(FALLBACK);
-  }
-
-  // 6. Change Run
-  if (detectedIntent === "changeDelivery") {
+  if (containsAny(query, ["change run", "change delivery", "changerun"])) {
     if (
       containsAny(query, [
         "confirmed twice",
@@ -555,42 +261,50 @@ function getAnswer(question, context) {
     ) {
       return answerFromKB("changeDelivery");
     }
-
     return createResponse(
       "I understand you're experiencing a Change Run issue. Could you please confirm whether the change delivery was confirmed incorrectly or twice?",
       null,
       "changeDelivery",
-      "changeDelivery"
+      "changeDelivery",
     );
   }
 
-  // 7. Add Change
-  if (detectedIntent === "addChange") {
+  if (containsAny(query, ["add change", "addchange", "adding change"])) {
     return createResponse(
       "Could you please confirm whether the Add Change issue is due to a System Error or Store Error?",
       null,
       "addChange",
-      "addChange"
+      "addChange",
     );
   }
 
-  // 8. Biometric
-  if (detectedIntent === "biometric") {
+  if (containsAny(query, ["biometric", "fingerprint", "argus", "traka"])) {
     return createResponse(
       "Could you please confirm which biometric system you're experiencing issues with: Argus or Traka?",
       null,
       "biometric",
-      "biometric"
+      "biometric",
     );
   }
 
-  // 9. Other knowledge base answers
-  return answerFromKB(detectedIntent);
-}
+  if (containsAny(query, ["recruitment", "rtw", "right to work", "hiring portal"])) {
+    return answerFromKB("recruitment");
+  }
+  if (containsAny(query, ["click and learn", "click learn", "learning", "training"])) {
+    return answerFromKB("clickLearn");
+  }
+  if (containsAny(query, ["riskproof", "risk proof"])) {
+    return answerFromKB("riskproof");
+  }
+  if (containsAny(query, ["q chat", "qchat", "communication centre", "communication center"])) {
+    return answerFromKB("qchat");
+  }
+  if (containsAny(query, ["one login", "onelogin", "mfa", "account recovery", "password"])) {
+    return answerFromKB("oneLogin");
+  }
 
-// ---------------------
-// REACT COMPONENT
-// ---------------------
+  return createResponse(FALLBACK);
+}
 
 const welcomeMessage = {
   role: "assistant",
@@ -598,9 +312,15 @@ const welcomeMessage = {
   source: null,
 };
 
+const suggestions = [
+  "I'm having a Change Run issue",
+  "Recruitment Hub isn't working",
+  "I'm facing an MFA issue",
+  "My biometric device isn't working",
+];
+
 export default function App() {
   const [messages, setMessages] = useState([welcomeMessage]);
-
   const [input, setInput] = useState("");
 
   const [context, setContext] = useState({
@@ -608,18 +328,47 @@ export default function App() {
     topic: null,
   });
 
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem("ccec-theme") !== "light";
+    } catch {
+      return true;
+    }
+  });
+
+  const [isTyping, setIsTyping] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const messagesEndRef = useRef(null);
+  const responseTimer = useRef(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "ccec-theme",
+        darkMode ? "dark" : "light"
+      );
+    } catch {
+      // Continue without saved theme preference.
+    }
+  }, [darkMode]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth",
     });
-  }, [messages]);
+  }, [messages, isTyping]);
 
-  function sendMessage(event) {
-    event.preventDefault();
+  useEffect(() => {
+    return () => clearTimeout(responseTimer.current);
+  }, []);
 
-    const question = input.trim();
+  function sendMessage(event, suggestedQuestion = null) {
+    if (event) event.preventDefault();
+
+    if (isTyping) return;
+
+    const question = (suggestedQuestion || input).trim();
 
     if (!question) return;
 
@@ -631,25 +380,37 @@ export default function App() {
         role: "user",
         text: question,
       },
-      {
-        role: "assistant",
-        text: response.text,
-        source: response.source,
-      },
     ]);
 
-    setContext({
-      pending: response.nextStep,
-      topic: response.topic,
-    });
-
     setInput("");
+    setIsTyping(true);
+
+    responseTimer.current = setTimeout(() => {
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          text: response.text,
+          source: response.source,
+        },
+      ]);
+
+      setContext({
+        pending: response.nextStep,
+        topic: response.topic,
+      });
+
+      setIsTyping(false);
+    }, 650);
   }
 
   function newChat() {
-    setMessages([welcomeMessage]);
+    clearTimeout(responseTimer.current);
 
+    setMessages([welcomeMessage]);
     setInput("");
+    setIsTyping(false);
+    setSidebarOpen(false);
 
     setContext({
       pending: null,
@@ -657,72 +418,273 @@ export default function App() {
     });
   }
 
+  const isWelcome = messages.length === 1;
+
   return (
-    <div className="app">
+    <div className={`app ${darkMode ? "dark" : "light"}`}>
+
+      {/* MOBILE OVERLAY */}
+      {sidebarOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
       {/* SIDEBAR */}
-      <aside className="sidebar">
-        <h2>CCEC AI</h2>
+      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
 
-        <button type="button" onClick={newChat}>
-          + New Chat
+        <div className="brand">
+          <div className="brand-icon">C</div>
+
+          <div>
+            <h2>CCEC AI</h2>
+            <span>Technical Assistant</span>
+          </div>
+        </div>
+
+        <button
+          className="new-chat-btn"
+          type="button"
+          onClick={newChat}
+        >
+          <span>＋</span>
+          New Conversation
         </button>
 
+        <div className="sidebar-section">
+          <span className="sidebar-label">WORKSPACE</span>
+
+          <div className="sidebar-item active">
+            <span>◉</span>
+            Technical Support
+          </div>
+
+          <div className="sidebar-item">
+            <span>▤</span>
+            Knowledge Assistant
+          </div>
+        </div>
+
         <div className="sidebar-bottom">
-          Technical Support Assistant
-          <br />
-          <br />
-          Version 2.0
-          <br />
-          Developed by Ajit
+
+          <div className="status-card">
+            <span className="status-dot"></span>
+
+            <div>
+              <strong>Prototype Active</strong>
+              <small>Knowledge Base V3.0</small>
+            </div>
+          </div>
+
+          <div className="developer">
+            <div className="avatar">A</div>
+
+            <div>
+              <strong>Ajit</strong>
+              <small>Developer</small>
+            </div>
+          </div>
+
         </div>
       </aside>
 
-      {/* MAIN AREA */}
+      {/* MAIN CONTENT */}
       <main className="main">
 
-        <header>
-          <h2>CCEC AI Technical Assistant</h2>
-          <span>
-            Smart Knowledge Base Prototype | Version 2.0
-          </span>
+        {/* HEADER */}
+        <header className="topbar">
+
+          <div className="header-left">
+
+            <button
+              className="mobile-menu"
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open menu"
+            >
+              ☰
+            </button>
+
+            <div>
+              <h2>CCEC AI Assistant</h2>
+              <span>
+                Your intelligent technical support companion
+              </span>
+            </div>
+
+          </div>
+
+          <div className="header-actions">
+
+            <span className="demo-badge">
+              ● Demo Mode
+            </span>
+
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={() => setDarkMode(!darkMode)}
+              aria-label={
+                darkMode
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+              }
+              title={
+                darkMode
+                  ? "Switch to Light Mode"
+                  : "Switch to Dark Mode"
+              }
+            >
+              {darkMode ? "☀" : "☾"}
+            </button>
+
+          </div>
         </header>
 
-        {/* MESSAGES */}
-        <div className="messages" aria-live="polite">
-          {messages.map((message, index) => (
-            <div
-              key={index}
-              className={`message ${message.role}`}
-            >
-              <div className="bubble">
-                <p>{message.text}</p>
+        {/* CHAT AREA */}
+        <div className="chat-container">
 
-                {message.source && (
-                  <div className="source">
-                    Knowledge Base: {message.source}
-                  </div>
-                )}
+          {isWelcome && (
+            <div className="welcome-screen">
+
+              <div className="welcome-logo">✦</div>
+
+              <h1>
+                How can I help you
+                <br />
+                <span>today?</span>
+              </h1>
+
+              <p>
+                Your technical support companion.
+                Ask a question and get guidance
+                from our demo knowledge base.
+              </p>
+
+              <div className="suggestions">
+                {suggestions.map((suggestion, index) => (
+                  <button
+                    type="button"
+                    className="suggestion-card"
+                    key={index}
+                    onClick={() =>
+                      sendMessage(null, suggestion)
+                    }
+                  >
+                    <span className="suggestion-icon">
+                      {["↗", "▣", "🔐", "◈"][index]}
+                    </span>
+
+                    <span>{suggestion}</span>
+
+                    <span className="suggestion-arrow">→</span>
+                  </button>
+                ))}
               </div>
-            </div>
-          ))}
 
-          <div ref={messagesEndRef} />
+            </div>
+          )}
+
+          <div className="messages" aria-live="polite">
+
+            {!isWelcome &&
+              messages.map((message, index) => (
+                <div
+                  key={index}
+                  className={`message ${message.role}`}
+                >
+
+                  {message.role === "assistant" && (
+                    <div className="message-avatar">
+                      ✦
+                    </div>
+                  )}
+
+                  <div className="message-content">
+
+                    <div className="message-name">
+                      {message.role === "assistant"
+                        ? "CCEC AI"
+                        : "You"}
+                    </div>
+
+                    <div className="bubble">
+                      <p>{message.text}</p>
+
+                      {message.source && (
+                        <div className="source">
+                          <span>▤</span>
+                          Knowledge Base: {message.source}
+                        </div>
+                      )}
+                    </div>
+
+                  </div>
+
+                </div>
+              ))}
+
+            {isTyping && (
+              <div className="message assistant">
+
+                <div className="message-avatar">✦</div>
+
+                <div className="message-content">
+                  <div className="message-name">
+                    CCEC AI
+                  </div>
+
+                  <div className="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+
+              </div>
+            )}
+
+            <div ref={messagesEndRef} />
+
+          </div>
         </div>
 
-        {/* INPUT */}
-        <form className="input-area" onSubmit={sendMessage}>
-          <input
-            type="text"
-            placeholder="Ask a technical support question..."
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-          />
+        {/* INPUT SECTION */}
+        <div className="composer-wrapper">
 
-          <button type="submit">
-            Send
-          </button>
-        </form>
+          <form
+            className="input-area"
+            onSubmit={sendMessage}
+          >
+
+            <input
+              type="text"
+              placeholder="Ask anything about technical support..."
+              value={input}
+              onChange={(event) =>
+                setInput(event.target.value)
+              }
+              disabled={isTyping}
+              aria-label="Technical support question"
+            />
+
+            <button
+              type="submit"
+              disabled={!input.trim() || isTyping}
+              aria-label="Send message"
+            >
+              ➤
+            </button>
+
+          </form>
+
+          <p className="footer-note">
+            CCEC AI is under development.
+            Responses are based on a prototype knowledge base.
+          </p>
+
+        </div>
 
       </main>
     </div>
